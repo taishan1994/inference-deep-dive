@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inference Deep Dive"
+  short_description: "检索推理优化原文，按性能瓶颈撰写中文公众号长文并制作论文风格配图"
+  default_prompt: "使用 $inference-deep-dive 调研推理优化，生成带日期、来源和学术配图的公众号文章。"

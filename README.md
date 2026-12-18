@@ -1,5 +1,9 @@
 # Inference Deep Dive
 
+[![Inference Deep Dive 在线展示页](https://taishan1994.github.io/inference-deep-dive/cover.png)](https://taishan1994.github.io/inference-deep-dive/)
+
+**[进入在线展示页 →](https://taishan1994.github.io/inference-deep-dive/)**　阅读 Kimi K3.1 Pro、DeepSeek-V4.1-Flash 和 MiniMax-M4 的推理优化分析，按关键词搜索 40 个瓶颈。
+
 面向大模型推理工程师的 Codex Skill。它把技术报告、部署复盘、源码和性能实验整理成中文技术文章，围绕三个问题展开。**时间花在哪里？改动省掉了哪些工作？换一套硬件或负载，收益还成立吗？**
 
 例如，长会话的前缀缓存已经命中，解码第一步却仍然很慢。这个 Skill 会沿着预填充、缓存交接和解码的执行顺序，检查首步需要的历史块是否已经就绪，区分预热、读取和同步各自的开销，再对照不同引擎的做法。

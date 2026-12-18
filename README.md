@@ -2,7 +2,7 @@
 
 [![Inference Deep Dive 在线展示页](https://taishan1994.github.io/inference-deep-dive/cover.png)](https://taishan1994.github.io/inference-deep-dive/)
 
-**[进入在线展示页 →](https://taishan1994.github.io/inference-deep-dive/)**　阅读 Kimi K3.1 Pro、DeepSeek-V4.1-Flash 和 MiniMax-M4 的推理优化分析，按关键词搜索 40 个瓶颈。
+**[进入在线展示页 →](https://taishan1994.github.io/inference-deep-dive/)**　按模型浏览推理优化文章，或搜索瓶颈标题直达对应章节。
 
 面向大模型推理工程师的 Codex Skill。它把技术报告、部署复盘、源码和性能实验整理成中文技术文章，围绕三个问题展开。**时间花在哪里？改动省掉了哪些工作？换一套硬件或负载，收益还成立吗？**
 
@@ -64,7 +64,8 @@ $inference-deep-dive 对比两种 KV 卸载方案。重点解释哪些读取能�
 | 来源标签 | 在开头逐条标明资料类型、验证范围、机器配置和部署框架。区分生产流量、基准回放、模拟接受率、组件测试和待验证提案。 |
 | 技术配图 | 用 Matplotlib 制作论文风格的机制图、时序图和对照图。讲解原文图片时内嵌可使用的原图，交互图注明静态截图。 |
 | 增量维护 | 按模型与规范化 URL 维护来源。允许同一论文关联多个模型，更新条目时保留历史版本。 |
-| 离线交付 | 从 Markdown 生成内嵌图片的 HTML、整套配图预览和 ZIP 素材包。默认只生成本地文件。 |
+| 离线交付 | 从 Markdown 生成内嵌图片的 HTML、整套配图预览和 ZIP 素材包。|
+| 完稿同步 | [维护者发布流程](references/gallery.md)可同时更新 examples 和 GitHub Pages。普通安装默认只生成本地文件。 |
 
 内置[来源索引](references/sources.md)收录 Kimi K3.1 Pro、DeepSeek-V4.1-Flash 和 MiniMax-M4 等案例。使用旧记录时需重新核对版本和实验条件。
 

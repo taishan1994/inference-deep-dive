@@ -951,6 +951,7 @@
 <p style="margin:14px 0;">两端同为 DCP8 时，解码端报告已保留的历史位置，发送端省略已命中的 DSA 块，仍完整交接更新后的 KDA 和草稿模型滑窗状态。1P2D 多轮测试中，8 个 rank 合计的单轮 RDMA 写入量中位数由 1,126 MiB 降到 668 MiB，总字节下降 35%。这组数据只衡量跳过已有前缀的效果，不能归给跨布局转换。<a href="https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x">12 月 16 日 · 数据与方案</a></p>
 <p style="margin:14px 0;">下一轮命中了多少历史，决定的是这次需要发送多少 DSA 数据。上图解决的则是同一批新增数据要在节点之间传几份。这两个因素要分别统计。</p>
 <p style="margin:14px 0;"><strong style="color:#0c5552;">如何验证</strong>　按 DSA、KDA、草稿缓存分开统计新增有效字节与实际传输字节。先确认两端布局和互连拓扑，再比较跨机流量与机内重排用时。如果都在同一个高速互连域，先看实际数据路径。</p>
+<p style="margin:14px 0;"><strong style="color:#0c5552;"><a href="https://docs.vllm.ai/projects/ascend/en/main/tutorials/models/Kimi-K3.1-Pro.html">昇腾部署条件，vLLM Ascend 第 5.3 节</a></strong>　A3 的池化示例把缓存服务独立部署，950DT 模板无需同样的独立提供者。排查交接卡顿时，先核对传输标识和跨节点就绪状态，再用带图像的请求检查恢复结果。文档给出参考设计，未提供两种部署的同负载速度对照，示例代理也不建议直接用于生产。</p>
 <hr />
 <h1 style="font-size:22px;color:#183855;line-height:1.55;margin:34px 0 18px;" id="b14">瓶颈十四｜启用 MegaMoE 后，为什么整批请求反而慢了？</h1>
 <h2 style="font-size:19px;color:#15645d;margin:26px 0 14px;">14.1 问题分析</h2>

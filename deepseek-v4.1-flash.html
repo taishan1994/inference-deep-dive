@@ -69,6 +69,7 @@
 <h2 style="font-size:19px;color:#15645d;margin:26px 0 14px;">2.3 实测收益与边界</h2>
 <p style="margin:14px 0;">在上一节 128K 历史追加 32K 的实验中，有限回放已经开启。此时单独切换大页，预填充吞吐再提高 <strong style="color:#0c5552;">2.8%</strong>。作者随后用 DeepSelect 加速候选块筛选，又提高 15.6%。整条优化路径合计提高 42.5%，其中只有切换大页的那一步衡量了这里讨论的改动。</p>
 <p style="margin:14px 0;">Rubin 方案释放了主机内存，按作者的工作负载可再保留约 1,500 条会话的前缀。若部署环境无法在同一高速互连域里访问所有表分片，先测远程访问延迟和链路竞争，再决定是否搬表。</p>
+<p style="margin:14px 0;"><strong style="color:#0c5552;"><a href="https://raw.githubusercontent.com/HawkBearPig/dgpp/master/docs/experiments/flash-1214-decode.md">DGPP 的 1214 版 Engram 跟踪</a></strong>　四机、双路 RoCE 和本地 NVMe 环境中，上一轮草稿计算时就开始读页。33 行跟踪显示，首次归约等待从 7.55 降到 0.30 毫秒。其他卡看起来在等通信，实际可能是某张卡还没读完数据。这里测的是局部等待。</p>
 <hr />
 <h1 style="font-size:22px;color:#183855;line-height:1.55;margin:34px 0 18px;" id="b3">瓶颈三｜路由只看请求数，长前缀被重算，空闲卡却在等忙卡</h1>
 <h2 style="font-size:19px;color:#15645d;margin:26px 0 14px;">3.1 问题分析</h2>
@@ -199,6 +200,7 @@
 <p style="margin:14px 0;">五个位置分别在全部轮次的 79.44%、61.65%、47.89%、37.19%、29.24% 中被接受。把这些比例相加，平均每轮接受约 2.554 个草稿。再计入一个主模型 token，每轮约产出 3.554 个。第四、第五个位置合计约 0.664 个。若前三个位置分布保持不变，截到三个候选约为 2.890 个输出。</p>
 <p style="margin:14px 0;">据此估算，五候选相对三候选，每轮产出多约 23%。如果完整一轮的耗时也多出 23%，单用户速度就几乎没有变化。这个临界值来自同一次记录的推算，缩短草稿后仍须重测。</p>
 <p style="margin:14px 0;">上述计算只提供调整候选数的依据。若五候选的整轮耗时超过这一临界值，可在支持的后端试用三候选，按真实输出速度决定是否保留。社区报告没有测出缩短草稿后的实际收益。</p>
+<p style="margin:14px 0;"><strong style="color:#0c5552;"><a href="https://raw.githubusercontent.com/HawkBearPig/dgpp/master/docs/model_cards/DeepSeek-V4.1-Flash-1214.md">DGPP 的 1214 版草稿深度对照</a></strong>　四台 GB10 运行官方修订 1589ebaa 的 MXFP4 专家与 FP8 稠密层版本。单客户端最多生成 256 个词元，取三次中位数。对话从固定两步的每秒 70.3 个词元升到自适应的 76.5，JSON 从固定六步的 147.1 降至 143.9。配置草稿时应按任务分别选基线。</p>
 <hr />
 <h2 style="font-size:19px;color:#15645d;margin:26px 0 14px;">如何定位追加 8K 时的预填充开销</h2>
 <p style="margin:14px 0;">在 <a href="https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep">10 月 23 日 · vLLM 的双卡 GB300 对照</a> 中，追加 8K 时，空历史和命中 512K 历史的预填充分别耗时 87.9 和 189.4 毫秒，相差 101.5 毫秒。没有逐算子的时间线，无法把它全部归给第 20 层。</p>
@@ -267,4 +269,5 @@
 <p style="margin:14px 0;"><strong style="color:#0c5552;">检查数值和版本。</strong> <a href="https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41">12 月 15 日 · vLLM · Atlas 950</a> 用四张 NVIDIA GPU 上的 vLLM 0.31.0 运行 1017 采样，在八张 Atlas 950 上运行独立的 PyTorch 训练前向。团队固定低精度算子和归约方式，对齐了已采样 token 的原始模型对数概率，按 FP32 位模式比较。</p>
 <p style="margin:14px 0;">这个实验限定在特定实现和比较对象。部署中可以先固定输入与已生成序列，找出新旧路径第一次出现偏差的位置，再用实际任务检查影响。跨设备对齐结果没有给出生产吞吐提升，也不能推出有限回放会与完整重算逐位相同。</p>
 <p style="margin:14px 0;">版本切换时先固定权重 revision、编码模板、草稿版本和引擎提交号。<a href="https://github.com/deepseek-ai/DeepInfer/blob/main/examples/README.md">日期未标注 · DeepInfer · 示例配置</a> 是一个容易忽略的例子，所查示例默认指向 1017。要复测 1214，应显式指定目标权重并核对实际加载日志。先用相同对话验证工具参数和结果回填，再开始性能对照。</p>
+<p style="margin:14px 0;"><strong style="color:#0c5552;"><a href="https://arxiv.org/pdf/2612.04220v2#page=11">StratEdit v2，图 5b、表 4</a></strong>　还要区分生成更快与生成更短。作者把从 0910 提取的 12.9 GB 增量应用到 1214，四项任务共 1,452 对生成。平均输出从 2,051 缩至 1,550 个词元，总时间从 59.1 降至 42.3 分钟。正确率从 80.51% 到 81.34%，差值的 95% 置信区间为 −0.20 至 +1.90 个百分点，包含零。这项实验改变了权重，不能据此推算原版的逐词元加速。</p>
 </article></html>

@@ -69,6 +69,23 @@ $inference-deep-dive 对比两种 KV 卸载方案。重点解释哪些读取能�
 
 内置[来源索引](references/sources.md)收录 Kimi K3.1 Pro、DeepSeek-V4.1-Flash 和 MiniMax-M4 等案例。使用旧记录时需重新核对版本和实验条件。
 
+## 模型瓶颈分析
+
+每个模型一篇离线 HTML，论文、工程实现和实验条件放在对应的瓶颈章节。性能数据来自原作者，使用前请核对权重版本与许可。
+
+| 模型 | 瓶颈数 | 推理主题 |
+|---|---:|---|
+| [DeepSeek-V4.1-Flash](examples/deepseek-v4.1-flash.html) | 9 | 索引、Engram 预取与 1214 版草稿调度 |
+| [Kimi K3.1 Pro](examples/kimi-k3.1-pro.html) | 21 | 混合缓存、跨机交接与草稿验证 |
+| [MiniMax-M4](examples/minimax-m4.html) | 10 | 技术报告案例，稀疏选块与分层存储（公开权重未核实） |
+| [Qwen4-35B-A3B](examples/qwen4-35b-a3b.html) | 5 | 显存分配、冷专家卸载与投机验证 |
+| [GLM-5.4](examples/glm-5.4.html) | 4 | 循环层复用、解码页共享与草稿步数 |
+| [Hy4.1-flash](examples/hy4.1-flash.html) | 4 | 草稿复用、驱逐后恢复与请求排队 |
+| [ERNIE-5.5-Flash-Preview](examples/ernie-5.5-flash-preview.html) | 3 | 稀疏索引、专家带宽与路由融合 |
+| [MiMo-V2.6-Pro-MOPD](examples/mimo-v2.6-pro-mopd.html) | 3 | 长会话缓存、草稿验证与工具重复调用 |
+| [Ling-3.3-flash](examples/ling-3.3-flash.html) | 3 | 混合缓存恢复、并行草稿与压缩历史 |
+| [Step-5-Preview](examples/step-5-preview.html) | 3 | 专家分发、缓存精度与稀疏读块 |
+
 ## 输出示例
 
 以下流程使用仓库内的[两节示范稿](assets/article.md)，可在不调用模型的情况下验证绘图与发布。在仓库根目录执行，示例目录需尚未创建。

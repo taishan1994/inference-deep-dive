@@ -180,6 +180,21 @@ GB300 版本与草稿同时变化的系统对照。
 - [日期未标注 · vLLM Ascend · 部署指南](https://github.com/vllm-project/vllm-ascend/blob/main/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md)｜1017 的量化、图执行和并行组合
 - [日期未标注 · SGLang · Cookbook](https://github.com/sgl-project/sglang/blob/main/docs/cookbook/autoregressive/DeepSeek/DeepSeek-V4_1.mdx)｜1214 的昇腾部署与 Engram 权重准备
 
+- [2026 年 11 月 16 日 · NVIDIA · MLPerf Endpoints v1.0](https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-leads-agentic-inference-performance-on-mlperf-endpoints-v1-0)｜Vera Rubin 为临时结果，未指明 1214，不外推至该检查点。
+
+- [2026 年 12 月 16 日（测试） · DGPP · DeepSeek 1214 解码跟踪](https://raw.githubusercontent.com/HawkBearPig/dgpp/master/docs/experiments/flash-1214-decode.md)｜【2026 年 12 月 30 日复核】1214 四机开发实验。33 行提前读页的归约等待仅为局部跟踪，另核实模型卡正式对照。
+  - 历史记录｜[2026 年 12 月 16 日（测试） · DGPP · DeepSeek 1214 解码跟踪](https://raw.githubusercontent.com/HawkBearPig/dgpp/master/docs/experiments/flash-1214-decode.md)｜【社区实测】四台 GB10，Engram 提前读、归约等待与同输出核验。
+- [2026 年 12 月 23 日（测试） · kr4ckhe4d · DeepSeek 1214 双 AMD 卡](https://raw.githubusercontent.com/kr4ckhe4d/local-llm-benchmarks/main/deepseek-v41-1214.md)｜【社区实测】Radiance 1.83 位衍生模型，代码任务样本不足以证明优势。
+- [2026 年 11 月 9 日（首投） · He 与 Cong · Trainium 3 上的 Engram](https://arxiv.org/html/2611.11820v1)｜【组件实测】单 trn3.48xlarge，GPSIMD 查表、完整 Engram 与全模型范围有别，未锁定 1214。
+- [日期未标注 · Baseten · DeepSeek Ultrafast 独立引擎](https://raw.githubusercontent.com/basetenlabs/deepseek-ultrafast/main/README.md)｜【工程实测】单一代码提示、跨副本 RDMA 和缓存目录，未指定 1214。
+- [2026 年 12 月 2 日（发布） · Fireworks · DeepSeek Flash 1017 Ultra-fast](https://fireworks.ai/blog/ultra-fast-now-generally-available)｜【旧版本对照】仅供任务级计时参考，1017 的加速不写入 1214 实测。
+
+- [日期未标注 · DGPP · 1214 四机模型卡](https://raw.githubusercontent.com/HawkBearPig/dgpp/master/docs/model_cards/DeepSeek-V4.1-Flash-1214.md)｜明确 1589ebaa 官方快照，12 月 17 日单客户端自适应与固定草稿对照。
+- [日期未标注 · DGPP · 测试清单](https://raw.githubusercontent.com/HawkBearPig/dgpp/master/docs/benchmarks.md)｜区分 12 月 16 日 MXFP4/FP8 四机与 12 月 20 日 EXL3 社区版本。
+- [日期未标注 · DGPP · 权重与模板目录](https://raw.githubusercontent.com/HawkBearPig/dgpp/master/README.md)｜官方 1214 四机模板与衍生量化分别列出。
+
+- [2026 年 12 月 2 日（首投），12 月 17 日（v2 修订） · StratEdit · arXiv 2612.04220](https://arxiv.org/abs/2612.04220)｜【改权重】v2 表 4、图 5b。1214 加 0910 增量，1452 对生成，缩短输出而非内核测速。
+
 ## MiniMax-M4 调研来源
 
 - [2026 年 12 月 4 日 · MiniMax · M4 发布](https://www.minimax.io/blog/m4)｜模型参数与上下文窗口
@@ -223,3 +238,136 @@ GB300 版本与草稿同时变化的系统对照。
 - [日期未标注 · SaladDay · Qwen4-MFlashKV](https://github.com/SaladDay/qwen4-mflashkv)｜SGLang 独立移植，上一 token 查询预取，解码与全流程反例
 - [2026 年 12 月 8 日 · MSA · nv_dev PR #35](https://github.com/MiniMax-AI/MSA/pull/35)｜MSA v1 的 Q8KV4 预填充，与 M4 的 MSA2 区分
 - [日期未标注 · MSA · nv_dev 分支说明](https://raw.githubusercontent.com/MiniMax-AI/MSA/nv_dev/README.md)｜此次读取的文档主要描述 v1 与 M3.1，不能据此确认 M4 端到端支持
+
+## Qwen4-35B-A3B 调研来源
+
+- [日期未标注 · SGLang · 部署手册](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)｜第 2.7 节对照同卡两种放置方式，给出含预填充的吞吐和峰值显存。
+- [2026 年 12 月 3 日（仓库创建） · 阿里通义 · Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)｜30 层线性注意力和 10 层稀疏注意力交错，模型另有按相邻词元组合查找的嵌入表。
+- [日期未标注 · 阿里通义 · config.json](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/config.json)｜核对 layer_types、indexer_budget，仅用于解释结构和估算工作量。
+- [日期未标注 · vLLM · Qwen4-35B-A3B](https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B)｜区分 NVFP4 键值与 FP8 索引缓存，说明自动长度上限。
+- [日期未标注 · TokenSpeed · Model recipes](https://lightseek.org/tokenspeed/recipes/models)｜部署入口，未用作跨框架吞吐对照。
+
+- [2026 年 12 月 11 日（Issue 创建） · SGLang · Blackwell 性能跟踪 #57311](https://github.com/sgl-project/sglang/issues/57311)｜单卡 AgentX 与多项提案，状态和基线各异，不累加。
+- [2026 年 12 月 4 日（PR 首帖） · SGLang · PR #55441（未合并）](https://github.com/sgl-project/sglang/pull/55441)｜Qwen4-35B-A3B-FP8 单 B300、64 并发，0.9 与 0.4 递推状态预算对照，每组一次。
+
+- [2026 年 12 月 11 日（首投） · Yadav 等 · Qwen4 单卡四引擎对照](https://arxiv.org/html/2612.17856v1)｜【2026 年 12 月 30 日复核】表 3、4 的三套官方 FP8 测试使用 96ea0a8，llama.cpp 为 Q8_0 转换，不合并。
+  - 历史记录｜[2026 年 12 月 11 日（首投） · Yadav 等 · Qwen4 单卡四引擎对照](https://arxiv.org/html/2612.17856v1)｜【论文实测】H100 NVL，表 3、4 对照工作负载、并发与草稿开关，GGUF 和 FP8 有差异。
+- [日期未标注 · KTransformers · Qwen4 CPU 专家与主机 PLE](https://raw.githubusercontent.com/kvcache-ai/ktransformers/main/doc/en/Qwen4-35B-A3B.md)｜【部署说明】KT 与匹配的 SGLang 分支，BF16 和 FP8 主机内存需求，文本路径。
+- [2026 年 12 月 4 日（发布） · LiteRT 社区 · Qwen4 本地部署](https://huggingface.co/blog/litert-community/qwen4-in-litertlm)｜【部署说明】12 月 15 日补充小文件版本。可配窗口不等于满窗性能。
+- [2026 年 12 月 9 日（测试） · qjet · 百万词元分层缓存](https://raw.githubusercontent.com/mkyt/qjet/main/docs/models/qwen4-35b-a3b.md)｜【社区实测】RTX 5090，针测试 7/8，分开首字与稳态解码。
+- [2026 年 12 月 24 日（更新） · Gufo · Strix Halo 的 Qwen4 对照](https://raw.githubusercontent.com/gufo-org/gufo/main/docs/internal/models/qwen4-35b-a3b/BENCHMARKS.md)｜【社区实测】两引擎数据不同日，适合核对长短提示差异，不作严格版本对齐结论。
+- [2026 年 12 月 29 日（发帖） · llama.cpp 社区 · RTX 5060 Laptop 对照](https://github.com/ggml-org/llama.cpp/discussions/36221)｜【社区实测】上下文上限、推理开关及草稿不同。内存页重新读入是独立观察。
+- [日期未标注 · xian-yu-zhao · 8GB 测试脚本和记录](https://raw.githubusercontent.com/xian-yu-zhao/qwen4-8gb-bench/main/README.md)｜【复现材料】区分冷启动、计数和 Python，样本数小。
+- [日期未标注 · MFlashKV-UVA · Qwen4 外挂预测路由器](https://raw.githubusercontent.com/lftxd1/MFlashKV-UVA/main/README.md)｜【社区实测】AWQ 主干、额外路由、INT8 冷库，百万长度解码与检索测试长度不同。
+
+- [2026 年 12 月 11 日（首投） · LuckySpec · arXiv 2612.19204](https://arxiv.org/abs/2612.19204)｜【衍生版】第 6–7 页和附录 C。L4 上 UD-Q4_K_M，涉及专家裁剪与质量取舍。
+- [2026 年 12 月 17 日（首投） · TwinCore · arXiv 2612.28716](https://arxiv.org/abs/2612.28716)｜【直接对照】官方 FP8，表 5–6 与第 9 页，饱和负载 15 和 23 GiB 结论反转。
+- [2026 年 12 月 24 日（首投） · PlateauTree · arXiv 2612.40521](https://arxiv.org/abs/2612.40521)｜【负收益】表 7，Ascend 950DT TP1，MMMU 256 词元上限，稀疏专家扇出拖慢验证。
+- [2026 年 12 月 25 日（首投） · DSpine2 · arXiv 2612.42290](https://arxiv.org/abs/2612.42290)｜【指标限定】表 3 的接受长度来自真实目标验证，表 5 倍率依公式 4 推算。
+- [2026 年 12 月 23 日（首投） · TurboDecode · arXiv 2612.43779](https://arxiv.org/abs/2612.43779)｜【衍生版】表 5，单 B200、NVFP4，限制为高复用编辑任务，SWE-Lite 逐位一致 221/300。
+
+## GLM-5.4 调研来源
+
+- [2026 年 12 月 23 日 · Inferact 与 vLLM · GLM-5.4](https://vllm.ai/blog/2026-12-23-glm54-day0)｜Inferact 与 vLLM 解释双缓存和专用解码路径，并按并发报告步时。
+- [2026 年 12 月 1 日（仓库创建） · 智谱 · GLM-5.4](https://huggingface.co/zai-org/GLM-5.4)｜26 层前段、28 层循环体和 24 层尾段，循环体执行两遍。
+- [日期未标注 · 智谱 · config.json](https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/config.json)｜核对 loop_cycles、loop_swa_window，仅用于解释结构和估算工作量。
+- [日期未标注 · vLLM · GLM-5.4](https://recipes.vllm.ai/zai-org/GLM-5.4)｜核对循环模型的启动参数和部署入口。
+- [日期未标注 · TokenSpeed · Model recipes](https://lightseek.org/tokenspeed/recipes/models)｜部署入口，未用作跨框架吞吐对照。
+- [日期未标注 · SGLang · GLM-5.4](https://docs.sglang.io/cookbook/autoregressive/GLM/GLM-5.4)｜核对 SGLang 部署入口，专用解码测试来自 vLLM。
+
+- [2026 年 12 月 23 日 · SGLang 与 Miles · GLM-5.4 首日支持](https://www.sglang.io/blog/glm-5.4-day0-support)｜图 6a、6b、8，草稿步数与负载交互、解码前缀共享和反向缓存复用。
+
+- [2026 年 12 月 2 日（发布） · Fireworks · 循环 Transformer 流水线](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers)｜【2026 年 12 月 30 日复核】原文明确使用匹配形状的随机权重。撤回正式 GLM-5.4 实测归类，实机调度与拟合结果都不计入发布权重收益。
+  - 历史记录｜[2026 年 12 月 2 日（发布） · Fireworks · 循环 Transformer 流水线](https://fireworks.ai/research/pipeline-parallelism-for-looped-transformers)｜【工程实测】图 8、9，4 张 GB300，双请求交错实测与更宽流水段的拟合估计分开。
+- [日期未标注 · TheNetEagle · GLM-5.4 的 GB10 稀疏内核适配](https://raw.githubusercontent.com/TheNetEagle/glm54-gb10/main/README.md)｜【实现说明】SM12x 返回输出和对数归一化项，配套分片合并测试。
+- [2026 年 12 月 24 日（发帖） · NVIDIA 开发者论坛 · GLM-5.4 八机社区部署](https://forums.developer.nvidia.com/t/glm-5-4-nvfp4-running-on-8x-dgx-spark-19-20-tok-s-patches-recipe/393484)｜【社区实测】RadixArk NVFP4，TP8，非官方性能保证。
+
+## Hy4.1-flash 调研来源
+
+- [2026 年 12 月 23 日 · SGLang · 混元部署](https://www.sglang.io/blog/hy4.1-flash-day0-support)｜按精度比较解码速率，并报告分离部署对首字和流式输出的相反影响。
+- [2026 年 12 月 22 日（仓库创建） · 腾讯混元 · Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)｜DFly2.1 共享目标模型的稀疏历史。模型卡用 1∶3 概括布局，配置逐层统计为 12 层稀疏、30 层滑窗，规划缓存采用逐层值。
+- [日期未标注 · 腾讯混元 · config.json](https://huggingface.co/tencent/Hy4.1-flash/blob/e08355106a4203e212bc512c809912a28d2509ff/config.json)｜核对 layer_types、index_topk，仅用于解释结构和估算工作量。
+- [日期未标注 · vLLM · Hy4.1-flash](https://recipes.vllm.ai/tencent/Hy4.1-flash)｜核对混元部署路径，性能对照来自 SGLang。
+- [日期未标注 · SGLang · Hy4.1-flash 部署手册](https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.1-flash)｜区分 B300 单请求验证与 GB300 高并发测试。
+
+- [2026 年 12 月 27 日（测试） · TandemEngine · Hy4.1 单机部署](https://raw.githubusercontent.com/TandemLLM/TandemEngine/main/docs/hy4.1-flash.md)｜【社区实测】GB10，EXL3 3.56 bpw，SSD 行缓存和 DFly2.1。
+- [日期未标注 · TandemLLM · TandemEngine 发布说明](https://raw.githubusercontent.com/TandemLLM/TandemEngine/main/README.md)｜【实现说明】0.26.0 的混元权重、并发和预填充表。
+- [日期未标注 · Basalt · Hy4.1 异构双卡](https://raw.githubusercontent.com/jesdga95/basalt/main/docs/models/hy41-flash.md)｜【社区实测】NVFP4、FP16 KV，5090 增配 5060 Ti 的长提示反例。
+- [日期未标注 · Basalt · Hy4.1 精度验证](https://raw.githubusercontent.com/jesdga95/basalt/main/docs/precision/hy41-flash.md)｜【校验方法】比较 BF16 参考与混合量化的逐词元输出分布，非服务压测。
+
+## ERNIE-5.5-Flash-Preview 调研来源
+
+- [2026 年 11 月 24 日 · 百度与 vLLM · FlashIndexer](https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview)｜百度与 vLLM 解释 FlashIndexer、量化感知训练及推理时的专家格式。
+- [2026 年 11 月 23 日（仓库创建） · 百度文心 · ERNIE-5.5-Flash-Preview](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview)｜43 层里有 37 层重压缩注意力和 6 层词元级稀疏注意力。
+- [日期未标注 · 百度文心 · config.json](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/32b76b6af10728554292bfc0f53e5dbb827109b4/config.json)｜核对 compress_ratios、num_experts_per_tok，仅用于解释结构和估算工作量。
+- [日期未标注 · SGLang · ERNIE-5.5-Flash-Preview](https://docs.sglang.io/cookbook/autoregressive/Baidu/ERNIE-5.5-Flash)｜区分 Base 和 Preview，跨引擎数据不合并。
+
+- [日期未标注 · Xolotl · ERNIE 5.5 Preview 内存分层](https://raw.githubusercontent.com/Indras-Mirror/Xolotl/main/docs/ERNIE.md)｜【社区实测】4090 加主机和 NVMe，换权重后驻留条件改变，非等价精度消融。
+- [日期未标注 · Qwegn · Apple M5 Max 上的 Preview](https://raw.githubusercontent.com/qwegnai/qwegn/main/docs/benchmarks.md)｜【社区实测】区分 Preview 与 Base、QWP Fast 与 Mixed、串行与 DSpark。
+- [2026 年 11 月 28 日（测试） · Abyss · ERNIE Preview 低位精度检查](https://raw.githubusercontent.com/zephel01/Abyss/main/docs/MODELS.md)｜【社区实测】RTX 5090，IQ2_XXS，区分文本与中英文回答的分布变化。
+
+- [2026 年 10 月 13 日（首投） · Virtual Head Attention · arXiv 2610.17959](https://arxiv.org/abs/2610.17959)｜【排除】第 6 页训练 ERNIE 风格 30B-A3B，不能替代 Preview。
+- [2026 年 10 月 29 日（首投），11 月 2 日（v2 修订） · Multi-View Latent MoE · arXiv 2610.40577](https://arxiv.org/abs/2610.40577)｜【排除】作者来自 ERNIE 团队，未核实 Preview 权重实验。
+- [2026 年 11 月 23 日 · 百度与 SGLang · Toward the Decode Limit](https://www.lmsys.org/blog/2026-11-23-ernie55-flash-low-latency)｜Preview FP4，4 张 SM100。1074 和 1310 词元/秒采用模拟接受长度 5.5 和 7.2。
+
+## MiMo-V2.6-Pro-MOPD 调研来源
+
+- [日期未标注 · Aetherix · 并发测试](https://whitepapers.aetherix.com/llm-inference-benchmarks/mimo-v2-6-pro-mopd/dgx-b300/fp4-vllm-tp4-spec7/)｜Aetherix 区分并发实测和长提示估计，使用 FP4、DFlash K=7。
+- [2026 年 9 月 27 日（仓库创建） · 小米 · MiMo-V2.6-Pro-MOPD](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD)｜MOPD 是多教师蒸馏后的检查点，模型卡说明它针对工具重复调用做了改进。这里分析该版本的推理成本。
+- [日期未标注 · 小米 · config.json](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD/blob/e94b6b4e3b4fb80f7093c87a4c4e26b093dfc66a/config.json)｜核对 hybrid_layer_pattern、sliding_window，仅用于解释结构和估算工作量。
+
+- [2026 年 9 月 27 日 · 小米 · MiMo-V2.6 工具调用重复诊断](https://mimo.xiaomi.com/blog/mimo-v2-6-tool-call-repetition)｜区分工具洪泛和重复调用，分清教师案例与最终 MOPD 检查点结果。
+
+- [2026 年 9 月 28 日（测试） · drowzeys · MiMo MOPD C3 四机部署](https://raw.githubusercontent.com/drowzeys/keys-MiMo-V2.6-Pro-MOPD-C3-Jarrelscy-ARVQ-4-DGX-Sparks-1M-Context/main/README.md)｜【社区实测】四台 GB10，ARVQ 和 NVFP4 混合包，单流代码和散文分报。
+- [日期未标注 · Colibri · MiMo V2.6 CPU 与 Vulkan](https://raw.githubusercontent.com/JustVugg/colibri/main/docs/mimo.md)｜【实现说明】Pro 的逐层数值对照只验至 32 层，不迁移 Flash 的测速。
+
+- [2026 年 10 月 8 日（首投） · MiMo-V2.6 · arXiv 2610.11959](https://arxiv.org/abs/2610.11959)｜【训练边界】§5.6 与 §6 是蒸馏及 RL 基础设施，未定位到 Pro-MOPD 线上推理同条件对照。
+
+## Ling-3.3-flash 调研来源
+
+- [日期未标注 · SGLang · 部署手册](https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash)｜部署手册分别记录缓存边界用例和八组流式吞吐对照。
+- [2026 年 12 月 24 日（仓库创建） · 蚂蚁百灵 · Ling-3.3-flash](https://huggingface.co/inclusionAI/Ling-3.3-flash)｜主干含 63 层 KDA 递推注意力和 9 层 CSA 压缩稀疏注意力，另有独立的 DSpark 草稿权重。
+- [日期未标注 · 蚂蚁百灵 · config.json](https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/074dfaeb977591ddd9a86e813f3426e76ac070cc/config.json)｜核对 index_compress_ratio、index_topk，仅用于解释结构和估算工作量。
+- [日期未标注 · vLLM · Ling-3.3-flash](https://recipes.vllm.ai/inclusionAI/Ling-3.3-flash)｜使用独立的 DSpark 检查点，需单独准备权重。
+- [日期未标注 · InclusionAI · DSpark](https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark)｜说明三层草稿网络、局部窗口和候选上限。
+
+- [2026 年 12 月 26 日（发布） · InclusionAI · Ling-3.3-flash 工程说明](https://developer.ant-ling.com/zh-CN/blogs/ling-3.3-flash)｜【厂商实测】同延迟约束的跨代请求吞吐与 8 卡 H20-3E 单请求输出分开。
+- [2026 年 12 月 26 日（测试） · Abyss · Ling-3.3-flash SSD 专家分层](https://raw.githubusercontent.com/zephel01/Abyss/main/docs/MODELS.md)｜【社区实测】速度打开尾部专家跳过，KL 检查关闭，不能合并为无损加速。
+
+## Step-5-Preview 调研来源
+
+- [日期未标注 · SGLang · 部署手册](https://docs.sglang.io/cookbook/autoregressive/StepFun/Step-5-Preview)｜手册按芯片和层说明后端限制，未提供所有布局的同负载排名。
+- [2026 年 9 月 20 日（仓库创建） · 阶跃星辰 · Step-5-Preview](https://huggingface.co/stepfun-ai/Step-5-Preview)｜模型卡给出四卡 FP8 的三种并行布局，配置中每个词元从 352 个路由专家中选 8 个。
+- [日期未标注 · 阶跃星辰 · config.json](https://huggingface.co/stepfun-ai/Step-5-Preview/blob/364b3b03fed2477aa0953fe855a2c4c8c48ee3cc/config.json)｜核对 moe_num_experts、num_experts_per_tok，仅用于解释结构和估算工作量。
+- [日期未标注 · vLLM · Step-5-Preview](https://recipes.vllm.ai/stepfun-ai/Step-5-Preview)｜核对 TP4、TEP4、DEP4 的并行组和每副本并发。
+
+- [2026 年 10 月 14 日 · SGLang 与阶跃星辰 · Step 5 Preview 首日支持](https://www.sglang.io/blog/step-5-preview-day0-support)｜稀疏选块内核、4×GB300 不同并发与吞吐单位、生产路由。
+- [日期未标注 · SGLang · Step5 主干源码 step5.py](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/models/step5.py)｜is_dsa 映射 full_attention，核对索引器和滑窗分支。
+
+- [2026 年 10 月 15 日（发布） · StepFun · Step 5 Preview 架构与训练](https://platform.stepfun.com/blog/inside-step-5-preview)｜【设计分析】图 3，块宽与候选词元预算一起变化，索引节省含估算。
+- [日期未标注 · StepFun · 独立最小推理实现](https://huggingface.co/stepfun-ai/Step-5-Preview/raw/main/inference/README.zh.md)｜【功能验证】H200，FP8 八卡与 BF16 十六卡，TP 和 EP 共用进程组。
+- [日期未标注 · 0xSero · Step 5 四台 DGX Spark](https://raw.githubusercontent.com/0xSero/Step-5-Preview-Four-Sparks/main/README.md)｜【社区实测】未携带稀疏索引权重，实际运行稠密注意力。
+
+## Kimi K3.1 Pro 调研来源
+
+- [2026 年 12 月 28 日（页面日期） · vLLM Ascend · Kimi K3.1 Pro 部署指南](https://docs.vllm.ai/projects/ascend/en/main/tutorials/models/Kimi-K3.1-Pro.html)｜第 5.3 节池化分离与第 6 节多模态验证，示例代理非生产建议。
+
+- [2026 年 11 月 26 日（发帖） · NVIDIA 开发者论坛 · Kimi K3.1 Pro 的 Hyperflare 移植](https://forums.developer.nvidia.com/t/full-kimi-k3-1-running-on-16x-gb10-cluster/390316)｜【社区实测】16 台 GB10，社区首版按代码和散文分报。
+- [日期未标注 · tomascupr · Kimi 单工作站改造](https://raw.githubusercontent.com/tomascupr/dgx-station-recipes/main/kimi-k3.1-pro/README.md)｜【实现说明】专家压缩和裁剪，单机异构内存。
+- [2026 年 11 月 12 日（测试） · tomascupr · Kimi 工作站评估](https://raw.githubusercontent.com/tomascupr/dgx-station-recipes/main/kimi-k3.1-pro/RESULTS.md)｜【社区实测】11 月 11–12 日，含草稿步数、首字耗时、与原模型的 Top-1 对照。
+
+## MiniMax-M3.1-Flash 调研来源
+
+- [2026 年 10 月 17 日（仓库创建） · MiniMax · M3.1 Flash 模型卡](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash)｜公开权重及社区许可，MSA 与内置 DSpark，区别于 M4。
+- [日期未标注 · vLLM · MiniMax M3.1 Flash 配方](https://recipes.vllm.ai/MiniMaxAI/MiniMax-M3.1-Flash)｜MXFP8 稠密层与 NVFP4 专家，按硬件区分 TP 与分离部署。
+- [日期未标注 · SGLang · MiniMax M3.1 部署手册](https://docs.sglang.io/cookbook/autoregressive/MiniMax/MiniMax-M3.1)｜区分内置 DSpark 和外部 DFlash2，所查页面安装段仍含 TBD 占位。
+
+- [2026 年 12 月 21 日（发布） · AMD ROCm · MiniMax M3.1 流水并行与解码](https://rocm.blogs.amd.com/artificial-intelligence/m3.1flash-sglang-speculative/README.html)｜【2026 年 12 月 30 日复核】M3.1 Flash 四卡预填充的逐步对照可用，命中约 90%。另测解码峰值用模拟接受长度 3.5，不能当实际接受结果。
+  - 历史记录｜[2026 年 12 月 21 日（发布） · AMD ROCm · MiniMax M3.1 流水并行与解码](https://rocm.blogs.amd.com/artificial-intelligence/m3.1flash-sglang-speculative/README.html)｜【厂商实测】MI355X 4P 卡加 4D 卡，输入计入约 90% 缓存命中，分开测峰值。
+- [2026 年 10 月 24 日（测试） · TensorSharp · MiniMax M3.1 Flash 与 llama.cpp](https://raw.githubusercontent.com/zhongkaifu/TensorSharp/main/docs/perf/minimax-m3-vs-llama-cpp.md)｜【社区实测】八张 A40 同 GGUF，区分稀疏算子与稠密掩码、执行器与服务。
+- [日期未标注 · TensorFold · M3.1 Flash 单机 Metal](https://raw.githubusercontent.com/ashhart/TensorFold/main/docs/recipes/minimax-m3.1-flash.md)｜【部署说明】256 GB M5 Ultra 的衍生权重配方，非 AMD 结果。
+
+- [2026 年 11 月 10 日（首投） · Together Compiler · arXiv 2611.14681](https://arxiv.org/abs/2611.14681)｜【系统组合】图 8 与附录 A，B200 并发 1 的 TP4 和 TP8，非单内核消融。
+- [2026 年 11 月 28 日（首投） · Arbora · arXiv 2611.38735](https://arxiv.org/abs/2611.38735)｜【直接对照】表 1、附录第 14–15 页。8 张 H100 单请求对 DFlash2，三轮最快值。
+- [2026 年 12 月 10 日（首投） · Tree-MSA · arXiv 2612.16864](https://arxiv.org/abs/2612.16864)｜【训练边界】192K 智能体强化学习的训练阶段，未用作在线服务指标。
+- [日期未标注 · FutureMLS Lab · Arbora 实现](https://github.com/FutureMLS-Lab/Arbora)｜核对冻结 DFlash2 与路径评分器的实现及基准，和论文同组实验。
